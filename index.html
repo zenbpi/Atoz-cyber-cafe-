@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ATOZ CYBER CAFE</title>
+<meta name="claude:search" content="A futuristic 3D website for ATOZ CYBER CAFE with a rotating laptop scene, searchable service catalogue, WhatsApp booking form and cost calculator.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05060A;--card:#101522;--ink:#fff;--mute:#aab3cc;--blue:#00D9FF;--pur:#8B5CF6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,nav,footer{position:relative;z-index:1;max-width:900px;margin:auto;padding:14px 18px}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem}a{color:var(--blue)}
+.hero{min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 2px 12px #000}
+h1{font-size:clamp(2.2rem,9vw,4.4rem);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{margin:56px 0 14px}
+.btn{display:inline-block;margin:6px 6px 0 0;padding:11px 18px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--blue),var(--pur));color:#05060A;font:600 .95rem Poppins,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-shadow:none}
+.btn:hover{box-shadow:0 0 22px var(--blue)}
+input,select,textarea{width:100%;padding:11px;margin:4px 0 12px;border-radius:10px;border:1px solid #2a3350;background:#0a0e18;color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:#101522e6;border:1px solid #273153;border-radius:16px;padding:16px;transition:transform .2s,border-color .2s}
+.card:hover{transform:perspective(600px) rotateX(5deg) translateY(-4px);border-color:var(--blue)}
+.card h3{margin:0;font-size:1rem}.card p{margin:4px 0;font-size:.82rem;color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chips button{white-space:nowrap;border:1px solid var(--pur);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 14px}
+.chips button[aria-pressed=true]{background:var(--pur)}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav><strong>ATOZ CYBER CAFE</strong><a href="#services">Services</a><a href="#book">Booking</a><a href="#price">Price calculator</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<main>
+<section class="hero"><h1>YOUR DIGITAL WORLD STARTS HERE.</h1><p>All Government Forms, Online Services, Printing, Documentation, Education &amp; Digital Solutions Under One Roof.</p>
+<div><a class="btn" href="#services">Explore Services</a><a class="btn" href="#book">Book Your Service</a><a class="btn wa" target="_blank" rel="noopener">Contact on WhatsApp</a></div></section>
+
+<h2 id="services">Services</h2>
+<input id="q" type="search" placeholder="Search service" aria-label="Search service">
+<div class="chips" id="chips"></div><div class="grid" id="list"></div>
+<p><button class="btn" id="more">Show more</button></p>
+
+<h2 id="book">Book a service</h2>
+<form class="card" id="form">
+<label>Name<input name="Name" required></label>
+<label>Mobile number<input name="Mobile" type="tel" pattern="[6-9][0-9]{9}" required></label>
+<label>Email (optional)<input name="Email" type="email"></label>
+<label>Service<select name="Service" id="sel" required></select></label>
+<label>Preferred date<input name="Date" type="date" id="date" required></label>
+<label>Preferred time<input name="Time" type="time" required></label>
+<label>Instructions (OTP, password ya Aadhaar number na likhein)<textarea name="Note" rows="3"></textarea></label>
+<button class="btn">Create booking message</button>
+<div id="done" aria-live="polite"></div></form>
+
+<h2 id="price">Cost calculator</h2>
+<div class="card"><p>Sample rates. Government fees and cafe service charges may be separate.</p><div id="calc"></div><h3 id="total"></h3></div>
+
+<h2 id="about">Your trusted digital service partner</h2>
+<div class="grid" id="why"></div>
+
+<h2 id="contact">Contact</h2>
+<div class="card"><p>Madhubani, Bihar, India</p><p id="ph">Phone number and opening hours: coming soon</p><a class="btn wa" target="_blank" rel="noopener">WhatsApp support</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Madhubani+Bihar">Google Maps</a></div>
+<p style="font-size:.8rem;color:var(--mute)">ATOZ Cyber Cafe is a private service centre, not a government office. Official portals: <a href="https://voters.eci.gov.in">Voter</a>, <a href="https://uidai.gov.in">Aadhaar</a>, <a href="https://serviceonline.bihar.gov.in">Bihar certificates</a>, <a href="https://scholarships.gov.in">Scholarships</a>, <a href="https://eshram.gov.in">e-Shram</a>, <a href="https://www.irctc.co.in">IRCTC</a></p>
+</main>
+<footer>ATOZ CYBER CAFE – Your Digital World, One Click Away.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const CONFIG={whatsapp:"",rates:{"B&W print":3,"Colour print":10,"Photocopy":2,"Scan":5,"Lamination":30}};
+const DATA={
+Government:"PAN Card New,PAN Correction,Voter ID Application,Voter ID Correction,Aadhaar Authorized Assistance,Aadhaar Update Guidance,Birth Certificate,Death Certificate,Income Certificate,Caste Certificate,Residence Certificate,EWS Certificate,Ration Card Application,Ration Card Correction,Labour Card,Government Scheme Forms,Pension Application,Ayushman Card,e-Shram Registration,Other Government Forms",
+Education:"School Admission,College Admission,University Admission,Scholarship,Examination Forms,Admit Card Download,Result Checking,Online Exam Registration,Competitive Exam Forms,ITI Admission,Polytechnic Admission,Graduation Admission,Post Graduation Admission,Document Verification,Online Counselling",
+Jobs:"Government Jobs,Private Jobs,Railway Forms,SSC Forms,UPSC Forms,BPSC Forms,Bihar Police Forms,Banking Job Forms,Teaching Job Forms,Resume,CV Design,Cover Letter,Job Portal Registration",
+Printing:"B&W Printing,Colour Printing,Photocopy,Scanning,PDF Printing,PDF Editing,PDF Merge,PDF Split,PDF Compression,Photo Resize,Passport Size Photo,Formatting,Hindi Typing,English Typing,Application Writing,Lamination,Spiral Binding,Document Conversion",
+Design:"Logo,Visiting Card,Wedding Card,Birthday Invitation,Banner,Poster,ID Card,Certificate,Social Media Post,YouTube Thumbnail,Photo Editing,Background Removal,Passport Photo Editing,Business Advertisement",
+Banking:"Account Opening Assistance,Bank Statement Printing,Online Banking Forms,Insurance Forms,Pension Forms,Bill Payment,Mobile Recharge,DTH Recharge,Utility Bills,Digital Payment Help",
+Travel:"Train Ticket,Flight Ticket,Bus Ticket,Hotel Booking,Travel Information,Ticket Cancellation,Travel Document Printing",
+Digital:"Email Creation,Account Registration,Website Form Filling,File Upload,Document Download,Online Application,Digital Signature,E-commerce Account,Online Payment Help,Digital Document Conversion",
+"Photo & Video":"Passport Photo,ID Photo,Photo Retouching,Background Change,Photo Restoration,Image Compression,Video Editing,Photo Collage,Digital Album",
+More:"Online Shopping Help,Email Printing,Courier Forms,Business Registration,MSME / Udyam,GST Registration,Digital Marketing Design,Business Documents,Data Entry,Appointment Booking"};
+const DOCS={Government:"ID and address proof, photo (varies)",Education:"Marksheets, photo, ID (varies)",Jobs:"Certificates, photo, signature (varies)",Travel:"Passenger details, ID",Banking:"Bank and ID documents (varies)"};
+const $=id=>document.getElementById(id),all=Object.entries(DATA).flatMap(([c,s])=>s.split(',').map(n=>({c,n})));
+const wa=t=>'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(t);
+document.querySelectorAll('.wa').forEach(a=>a.href=wa('Hello ATOZ Cyber Cafe, I have an enquiry.'));
+let cat='All',limit=12;
+function render(){
+ const q=$('q').value.toLowerCase(),f=all.filter(s=>(cat=='All'||s.c==cat)&&s.n.toLowerCase().includes(q));
+ $('list').innerHTML=f.slice(0,limit).map(s=>`<article class="card"><h3>${s.n}</h3><p>${s.c} assistance. Price and time: ask us.</p><p>Documents: ${DOCS[s.c]||'Ask before visiting'}</p><a class="btn" href="#book" data-n="${s.c}: ${s.n}">Book</a><a class="btn" target="_blank" rel="noopener" href="${wa('Price and documents for '+s.n+'?')}">Ask</a></article>`).join('')||'<p>No service found. Ask us on WhatsApp.</p>';
+ $('more').hidden=f.length<=limit;
+}
+['All',...Object.keys(DATA)].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c=='All');b.onclick=()=>{cat=c;limit=12;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x==b));render()};$('chips').append(b)});
+$('q').oninput=()=>{limit=12;render()};$('more').onclick=()=>{limit+=24;render()};
+$('sel').innerHTML='<option value="">Choose</option>'+all.map(s=>`<option>${s.c}: ${s.n}</option>`).join('');
+$('list').onclick=e=>{if(e.target.dataset.n)$('sel').value=e.target.dataset.n};
+$('date').min=new Date().toLocaleDateString('en-CA');
+$('form').onsubmit=e=>{e.preventDefault();const id='ATZ-'+Date.now().toString(36).toUpperCase();
+ const t='Booking '+id+'\n'+[...new FormData(e.target)].map(([k,v])=>k+': '+v).join('\n');
+ $('done').innerHTML=`<p>Reference ${id}. Booking is not sent yet: send it on WhatsApp to request confirmation.</p><a class="btn" target="_blank" rel="noopener" href="${wa(t)}">Send on WhatsApp</a>`};
+const R=Object.entries(CONFIG.rates);
+$('calc').innerHTML=R.map(([n,p],i)=>`<label>${n} (₹${p} each)<input type="number" min="0" value="0" data-i="${i}"></label>`).join('');
+function sum(){$('total').textContent='Estimated total: ₹'+[...document.querySelectorAll('[data-i]')].reduce((a,x)=>a+Math.max(0,+x.value||0)*R[x.dataset.i][1],0)}
+$('calc').oninput=sum;sum();render();
+$('why').innerHTML=['All-in-one digital services','Fast online assistance','Affordable service charges','Professional support','Easy online booking','Customer-focused service'].map(t=>`<div class="card"><h3>${t}</h3></div>`).join('');
+try{
+const r=new THREE.WebGLRenderer({canvas:$('c'),alpha:true,antialias:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);
+const M=c=>new THREE.MeshStandardMaterial({color:c,metalness:.4,roughness:.4}),box=(w,h,d,c,p)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));p.add(m);return m};
+const lap=new THREE.Group();sc.add(lap);
+box(3,.14,2,0x39415e,lap);
+const lid=box(3,2,.1,0x222941,lap);lid.position.set(0,1,-1);
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.75,1.75),new THREE.MeshBasicMaterial({color:0x00d9ff}));scr.position.set(0,1,-.94);lap.add(scr);
+for(let i=0;i<3;i++)for(let j=0;j<9;j++)box(.24,.04,.2,0x8b5cf6,lap).position.set((j-4)*.3,.09,(i-1)*.32);
+const docs=[...Array(7)].map((_,i)=>{const d=box(.55,.75,.02,0xffffff,sc);d.userData.a=i/7*6.28;return d});
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([...Array(900)].map(()=>(Math.random()-.5)*16),3));
+const pts=new THREE.Points(g,new THREE.PointsMaterial({color:0x00d9ff,size:.03}));sc.add(pts);
+sc.add(new THREE.AmbientLight(0xffffff,.6));const l=new THREE.PointLight(0x8b5cf6,2);l.position.set(3,3,4);sc.add(l);
+let mx=0,my=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function frame(t){
+ const w=innerWidth,h=innerHeight,s=Math.min(scrollY/h,1),time=still?0:t/1000;
+ if($('c').width!==Math.floor(w)||$('c').height!==Math.floor(h))r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ cam.position.set(0,1.2,(w<600?10:7)-s*2);cam.lookAt(0,0,0);
+ lap.position.y=.7;lap.rotation.y=Math.sin(time*.4)*.5+(still?0:mx);lap.rotation.x=.1+(still?0:my*.3);
+ docs.forEach(d=>{const a=d.userData.a+time*.3,k=2.3+s*2;d.position.set(Math.cos(a)*k,1.4+Math.sin(a*2)*.6+s,Math.sin(a)*1.5);d.rotation.set(a*.3,a,0)});
+ pts.rotation.y=time*.03;$('c').style.opacity=1-s*.75;
+ r.render(sc,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}catch(e){$('c').remove()}
+</script>
+</body></html>
